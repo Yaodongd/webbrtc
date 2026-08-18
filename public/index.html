@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f6f8" />
+    <title>百炼 WebRTC 语音测试</title>
+    <link rel="stylesheet" href="./styles.css?v=3" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="page-header">
+        <div>
+          <p class="overline">MULTIMODAL-DIALOG / WEBRTC</p>
+          <h1>百炼全双工语音测试</h1>
+          <p class="subtitle">浏览器麦克风 → WebRTC → 百炼实时语音应用</p>
+        </div>
+        <div class="server-state" id="serverState" data-state="loading">
+          <span class="state-dot"></span>
+          <span id="serverStateText">正在检查服务端配置</span>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <section class="panel session-panel" aria-labelledby="sessionTitle">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">VOICE SESSION</p>
+              <h2 id="sessionTitle">语音会话</h2>
+            </div>
+            <span class="session-badge" id="sessionBadge" data-state="idle">未连接</span>
+          </div>
+
+          <div class="config-checks" aria-label="服务端配置">
+            <div class="config-item" id="apiKeyCheck" data-state="loading">
+              <span>API Key</span>
+              <strong>检查中</strong>
+            </div>
+            <div class="config-item" id="workspaceCheck" data-state="loading">
+              <span>Workspace ID</span>
+              <strong>检查中</strong>
+            </div>
+            <div class="config-item" id="appCheck" data-state="loading">
+              <span>App ID</span>
+              <strong>检查中</strong>
+            </div>
+          </div>
+
+          <div class="call-status">
+            <div class="microphone-icon" id="microphoneIcon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 1 0-8 0v5a4 4 0 0 0 4 4Z"/><path d="M5 10.5V11a7 7 0 0 0 14 0v-.5M12 18v3M9 21h6"/></svg>
+            </div>
+            <h3 id="callHeadline">等待开始测试</h3>
+            <p id="callDetail">配置完成后点击“开始语音测试”</p>
+            <div class="audio-meter" aria-label="麦克风输入电平">
+              <div id="audioLevel"></div>
+            </div>
+            <div class="media-status">
+              <span id="dialogState">对话状态：等待启动</span>
+              <span id="downlinkState">远端音频：等待接收</span>
+            </div>
+            <p class="protocol-error" id="protocolError" hidden></p>
+          </div>
+
+          <div class="call-controls">
+            <button class="primary-button" id="startButton" type="button" disabled>
+              开始语音测试
+            </button>
+            <button class="secondary-button" id="muteButton" type="button" disabled>
+              麦克风静音
+            </button>
+          </div>
+
+          <audio id="remoteAudio" autoplay></audio>
+
+          <section class="transcript-section" aria-labelledby="transcriptTitle">
+            <div class="subsection-header">
+              <h3 id="transcriptTitle">实时文本</h3>
+              <span>服务端返回文本时显示</span>
+            </div>
+            <div class="transcript" id="transcript" aria-live="polite">
+              <p class="empty-text" id="emptyTranscript">尚无转写内容</p>
+            </div>
+          </section>
+        </section>
+
+        <section class="panel log-panel" aria-labelledby="logTitle">
+          <div class="panel-header log-header">
+            <div>
+              <p class="section-label">REAL EVENTS ONLY</p>
+              <h2 id="logTitle">协议日志</h2>
+            </div>
+            <button class="text-button" id="clearLogsButton" type="button">清空</button>
+          </div>
+
+          <div class="log-summary">
+            <span>只记录本次页面产生的真实事件</span>
+            <strong id="logCount">0 条</strong>
+          </div>
+
+          <div class="log-list" id="logList" role="log" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <footer>
+        <span>Audio only · Full duplex · WebRTC · oai-events</span>
+        <a href="https://help.aliyun.com/zh/model-studio/best-practice-webrtc-multimodal-dialog" target="_blank" rel="noreferrer">官方协议文档</a>
+      </footer>
+    </main>
+
+    <script type="module" src="./app.js?v=8"></script>
+  </body>
+</html>
